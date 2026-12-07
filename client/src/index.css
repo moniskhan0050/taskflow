@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Graphite ramp + one amber accent (the desk lamp). Utilities like bg-surface / text-ink-2 read
+   these variables, so the .dark block re-themes the whole app without dark: prefixes. */
+@theme static {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-deep: #f4f4f5;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-raised: #f4f4f5;
+  --color-line: rgb(23 23 23 / 0.08);
+  --color-line-strong: rgb(23 23 23 / 0.16);
+  --color-ink: #171717;
+  --color-ink-2: #525252;
+  --color-ink-3: #737373;
+  --color-primary: #171717;
+  --color-primary-hover: #333333;
+  --color-on-primary: #ffffff;
+  --color-accent: #b45309;
+  --color-on-accent: #ffffff;
+  --color-negative: #dc2626;
+  /* De-emphasis bar for charts; >=3:1 on the surface (checked with the dataviz validator). */
+  --color-chart-muted: #8a8a93;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-out);
+  --default-transition-duration: 150ms;
+  --animate-enter: enter 400ms var(--ease-out) both;
+  --animate-pop: enter 200ms var(--ease-out) both;
+  --animate-drawer: drawer 250ms var(--ease-out) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes drawer {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@layer base {
+  .dark {
+    --color-deep: #0f0f10;
+    --color-canvas: #141415;
+    --color-surface: #19191b;
+    --color-raised: #232325;
+    --color-line: rgb(237 237 237 / 0.08);
+    --color-line-strong: rgb(237 237 237 / 0.16);
+    --color-ink: #ededed;
+    --color-ink-2: #a1a1a6;
+    --color-ink-3: #85858b;
+    --color-primary: #ededed;
+    --color-primary-hover: #ffffff;
+    --color-on-primary: #141415;
+    --color-accent: #f5a524;
+    --color-on-accent: #1a1206;
+    --color-negative: #e5484d;
+    --color-chart-muted: #76767e;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink transition-colors duration-200;
+  }
+  .lucide {
+    stroke-width: 1.5;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .label {
+    @apply mb-2 block text-[13px] font-medium text-ink-2;
+  }
+  .input {
+    @apply h-9 w-full rounded-lg border border-line bg-raised px-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-3 hover:border-line-strong focus:border-accent focus:ring-3 focus:ring-accent/20;
+  }
+  textarea.input {
+    height: auto;
+    padding-block: 8px;
+  }
+  .btn {
+    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary-hover;
+  }
+  .btn-secondary {
+    @apply border border-line bg-raised text-ink hover:border-line-strong;
+  }
+  .btn-ghost {
+    @apply text-ink-2 hover:bg-raised hover:text-ink;
+  }
+  .icon-btn {
+    @apply inline-grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-3 transition-colors hover:bg-raised hover:text-ink;
+  }
+  /* Keycap hint for a keyboard shortcut; takes the color of whatever it sits in. Hidden on touch screens. */
+  .kbd {
+    @apply inline-grid h-5 min-w-5 place-items-center rounded border border-current/25 px-1 font-mono text-[11px] leading-none font-normal opacity-70 pointer-coarse:hidden;
+  }
+}
