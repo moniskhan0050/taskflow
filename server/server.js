@@ -11,7 +11,8 @@ import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import { endpoints } from './docs/endpoints.js';
 
 dotenv.config({ quiet: true });
-process.env.MONGO_URI ||= process.env.MONGODB_URI; // the name Vercel's MongoDB Atlas integration sets
+// MONGODB_URI is the name Vercel's MongoDB Atlas integration sets; `|| ''` because process.env turns undefined into "undefined"
+process.env.MONGO_URI ||= process.env.MONGODB_URI || '';
 
 for (const key of ['MONGO_URI', 'JWT_SECRET']) {
   if (!process.env[key]) {
