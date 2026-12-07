@@ -3,6 +3,10 @@
 A personal task manager where each user signs up, logs in, and manages only their own tasks.
 Built with MongoDB, Express 5, React 19 (Vite) and Tailwind CSS v4.
 
+**Live:** app at https://taskflow-kappa-sooty.vercel.app, API explorer at https://taskflow-api-gray-ten.vercel.app.
+Both are Vercel projects built from this repo (`client/` and `server/`), and they redeploy on every push to `main`.
+The app proxies `/api` to the API project (see `client/vercel.json`), and the API reads its database from the `MONGODB_URI` the Vercel MongoDB Atlas integration sets.
+
 ## Quick start
 
 **You need:** Node.js 20+ and MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas connection string).
@@ -82,7 +86,7 @@ Projects, tags, subtasks, Today / Upcoming / Overdue views, a Kanban board, Cale
 - **No automated client tests.** The server has 12 end-to-end API tests; the client was checked by hand in the browser.
 - **Drag and drop does not work on touch screens.** The board has arrow buttons instead. On phones, a task's date is changed from the task dialog, not by dragging in the calendar.
 - A delete that is still inside its 5-second undo window is cancelled if the user logs out during those 5 seconds.
-- It runs locally only and has not been deployed.
+- On Vercel the API is a serverless function, so the first request after a quiet spell takes a second or two while it starts and connects to MongoDB.
 
 ## Tech stack
 
