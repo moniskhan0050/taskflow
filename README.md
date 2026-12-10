@@ -7,6 +7,8 @@ Built with MongoDB, Express 5, React 19 (Vite) and Tailwind CSS v4.
 Both are Vercel projects built from this repo (`client/` and `server/`), and they redeploy on every push to `main`.
 The app proxies `/api` to the API project (see `client/vercel.json`), and the API reads its database from the `MONGODB_URI` the Vercel MongoDB Atlas integration sets.
 
+**Video walkthrough (3 min, every page plus the API):** https://taskflow-kappa-sooty.vercel.app/taskflow-demo.webm
+
 ## Quick start
 
 **You need:** Node.js 20+ and MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas connection string).
@@ -81,7 +83,7 @@ Projects, tags, subtasks, Today / Upcoming / Overdue views, a Kanban board, Cale
 
 ### Known limitations
 
-- **No rate limiting** on login and signup, so passwords can be brute-forced. Add `express-rate-limit` before deploying.
+- **No rate limiting** on login and signup, so passwords can be brute-forced. `express-rate-limit` on the auth routes is the next step.
 - **The JWT lives in `localStorage`**, where an XSS bug could read it; an httpOnly cookie would be safer. Logout only clears the token on the client. The token is valid for 7 days unless the password is changed.
 - **No automated client tests.** The server has 12 end-to-end API tests; the client was checked by hand in the browser.
 - **Drag and drop does not work on touch screens.** The board has arrow buttons instead. On phones, a task's date is changed from the task dialog, not by dragging in the calendar.
